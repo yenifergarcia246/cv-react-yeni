@@ -1,0 +1,84 @@
+:root{
+  --card-bg: rgba(255,255,255,0.85);
+  --pink-1: #ffd7e8;
+  --pink-2: #ffeef6;
+  --shadow: 0 8px 20px rgba(0,0,0,0.08);
+  --radius: 18px;
+  --poppins: 'Poppins', sans-serif;
+}
+
+*{box-sizing: border-box}
+html,body,#root{height:100%;margin:0;font-family:var(--poppins);background: linear-gradient(135deg, #fff0f6 0%, #ffeef6 50%, #fff 100%);color:#333}
+
+.app-center{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px;
+}
+
+.card{
+  width:50%;
+  min-width:320px;
+  background: var(--card-bg);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:28px;
+  transition: transform .25s ease, box-shadow .25s ease;
+  backdrop-filter: blur(4px);
+}
+
+.card:hover{ transform: translateY(-6px) }
+
+.header{
+  display:flex;gap:18px;align-items:center;margin-bottom:18px;
+}
+
+.avatar{
+  width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#ffd7e8,#ffc0d6);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#6b1f3a;box-shadow:0 6px 16px rgba(107,31,58,0.08)
+}
+
+.h1{margin:0}
+.title{font-size:20px;margin:0 0 6px 0;font-weight:600}
+.subtitle{font-size:13px;margin:0;color:#6b1f3a;opacity:0.9}
+
+.section{margin-top:18px}
+.section h3{margin:0 0 10px 0;font-size:16px;color:#6b1f3a}
+
+.profile-text{line-height:1.5;font-size:14px;background:linear-gradient(90deg,rgba(255,255,255,0.5),transparent);padding:12px;border-radius:12px}
+
+.experience-item{padding:12px;border-radius:12px;margin-bottom:8px;background:linear-gradient(90deg, rgba(255,255,255,0.6), transparent);display:flex;justify-content:space-between;align-items:flex-start}
+.experience-left{max-width:75%}
+.exp-role{font-weight:600}
+.exp-company{font-size:13px;color:#7a3a4f;margin-top:4px}
+
+.edu-item{padding:10px;border-radius:12px;background:transparent;margin-bottom:6px}
+
+.stack{display:flex;gap:8px;flex-wrap:wrap}
+.badge{
+  padding:8px 12px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;user-select:none;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.06);transition: transform .18s ease, box-shadow .18s ease;
+}
+.badge:hover{ transform: translateY(-6px) }
+
+.form-row{display:flex;gap:8px;align-items:center;margin-top:10px}
+.input, .btn {
+  padding:10px 12px;border-radius:10px;border:1px solid rgba(107,31,58,0.08);font-family:var(--poppins);
+}
+.input{flex:1}
+.btn{background:linear-gradient(90deg,#ff9fc6,#ff7fb0);color:white;border:none;cursor:pointer;font-weight:700}
+
+.controls{display:flex;gap:10px;align-items:center}
+
+/* color rules for badges - not hard-coded colors in markup, conditional classes will set these */
+.badge-react{ background: linear-gradient(135deg,#cfe8ff,#d7f0ff); color:#11507a }
+.badge-js{ background: linear-gradient(135deg,#fff7cf,#fff2b2); color:#7a5800 }
+.badge-css{ background: linear-gradient(135deg,#d8edff,#cfe9ff); color:#06406f }
+.badge-html{ background: linear-gradient(135deg,#ffd9b3,#ffc58f); color:#6b3a00 }
+.badge-default{ background: linear-gradient(135deg,#ffdff4,#ffecf8); color:#6b1f3a }
+
+/* simple animations */
+.fade-enter{opacity:0;transform:translateY(6px)}
+.fade-enter-active{opacity:1;transform:none;transition:all .35s ease}
+
+/* responsive */
+@media (max-width:900px){
+  .card{width:92%}
+}
